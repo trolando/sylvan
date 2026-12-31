@@ -70,6 +70,18 @@ All notable changes to Sylvan will be documented in this file.
   `llmsset_get_data_size()`.
 
 ### Changed
+- Updated Lace to version 1.15.0. A worker inside a garbage collection no
+  longer starts an operation that another thread calls, which could then run
+  in the middle of the collection (Lace 1.12.1). Starting a collection takes
+  less time, and workers that wait for the others during one sleep instead of
+  spinning (1.13.0). Workers that wait for a stolen task find more work to
+  help with (1.14.0), and idle and waiting workers use less CPU time (1.15.0).
+- With Lace 1.15.0, a program that calls Sylvan from threads other than Lace
+  workers must let those calls return before it calls `lace_stop`. Programs
+  must be compiled again, as Lace's public headers changed.
+- Sylvan now asks for Lace 1.15.0 when it looks for an installed Lace, and
+  requires at least Lace 1.15.0. An installed Lace accepts only requests for
+  its own minor version.
 - Garbage collection skips the empty parts of the nodes table. The passes that
   rehash the live nodes and destroy dead custom leaves now go through the
   bitmaps 64 buckets at a time instead of one bucket at a time, so empty

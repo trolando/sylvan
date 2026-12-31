@@ -64,9 +64,10 @@ The resulting artifact is a static library residing at ``build/src/libsylvan.a``
 It defaults to ``ON`` for a top-level build and ``OFF`` as a subproject. Set it
 before adding Sylvan to a parent project to override the default.
 
-``SYLVAN_HUGEPAGES`` defaults to ``OFF`` until its effect is measured on
-master. When it and ``SYLVAN_USE_MMAP`` are enabled on Linux, Sylvan requests
-transparent huge pages for mappings of at least 2 MiB through
+``SYLVAN_HUGEPAGES`` defaults to ``ON``. On an Intel server with 4 and 16
+workers, it made model checking and n-queens 3% faster (between 8% faster and
+5% slower) for 5% more memory. When it and ``SYLVAN_USE_MMAP`` are enabled on
+Linux, Sylvan requests transparent huge pages for mappings of at least 2 MiB through
 ``madvise(MADV_HUGEPAGE)``, if available. This includes the node data, hash
 table and operation cache. Traversal side bitmap allocations instead request
 base pages through ``MADV_NOHUGEPAGE`` when available, regardless of the

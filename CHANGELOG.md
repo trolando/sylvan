@@ -38,8 +38,8 @@ All notable changes to Sylvan will be documented in this file.
   above half occupancy and releasing empty arena stretches. Selecting a
   policy installs its growth hook. A custom main hook installed afterwards
   overrides growth while keeping the policy's shrink mode.
-- `SYLVAN_HUGEPAGES`, a CMake option defaulting to OFF until measured on
-  master. When enabled with `SYLVAN_USE_MMAP` on Linux, it requests transparent
+- `SYLVAN_HUGEPAGES`, a CMake option defaulting to ON. When enabled with
+  `SYLVAN_USE_MMAP` on Linux, it requests transparent
   huge pages for mappings of at least 2 MiB through `MADV_HUGEPAGE` when
   available, including the node data, hash table and operation cache.
   Traversal side bitmap allocations request `MADV_NOHUGEPAGE` regardless of

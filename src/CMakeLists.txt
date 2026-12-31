@@ -11,7 +11,7 @@ if(SYLVAN_USE_MMAP AND NOT WIN32)
     endif()
 endif()
 
-option(SYLVAN_HUGEPAGES "Let Sylvan ask for transparent huge pages for its large tables" OFF)
+option(SYLVAN_HUGEPAGES "Let Sylvan ask for transparent huge pages for its large tables" ON)
 
 option(SYLVAN_STATS "Let Sylvan collect statistics at runtime" OFF)
 option(SYLVAN_CHECK_HANDLES "Let Sylvan check decision diagram handle bounds" OFF)
@@ -160,7 +160,7 @@ if(SYLVAN_GC_DIAGNOSTICS)
     target_compile_definitions(sylvan PRIVATE SYLVAN_GC_DIAGNOSTICS=1)
 endif()
 
-# Only the platform allocator reads this; leave it off until measured on master.
+# Only the platform allocator reads this.
 target_compile_definitions(sylvan PRIVATE SYLVAN_HUGEPAGES=$<BOOL:${SYLVAN_HUGEPAGES}>)
 
 find_package(Threads REQUIRED)

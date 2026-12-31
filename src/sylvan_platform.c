@@ -47,10 +47,10 @@
     #include <unistd.h>
 #endif
 
-/* Leave huge-page requests off until measured on master. Enable them with
-   -DSYLVAN_HUGEPAGES=ON in CMake. */
+/* Ask for huge pages for large tables, unless built with
+   -DSYLVAN_HUGEPAGES=OFF in CMake. */
 #ifndef SYLVAN_HUGEPAGES
-#define SYLVAN_HUGEPAGES 0
+#define SYLVAN_HUGEPAGES 1
 #endif
 
 static_assert((SYLVAN_CACHE_LINE_SIZE& (SYLVAN_CACHE_LINE_SIZE - 1)) == 0,
